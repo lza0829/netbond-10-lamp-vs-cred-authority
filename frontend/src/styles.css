@@ -159,6 +159,7 @@ th { color: var(--muted); font-weight: 700; font-size: 0.8rem; }
   padding: 0.7rem 0.8rem;
 }
 .stat b { display: block; font-size: 1.35rem; font-family: var(--mono); }
+.stat b.bad { color: var(--coral); }
 .stat span { color: var(--muted); font-size: 0.8rem; font-weight: 700; }
 @media (max-width: 720px) {
   .hero, .stage { padding-left: 1rem; padding-right: 1rem; }

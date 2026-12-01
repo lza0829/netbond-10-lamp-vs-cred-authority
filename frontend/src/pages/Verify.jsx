@@ -4,8 +4,11 @@ import { api } from "../api";
 export default function Verify() {
   const [rows, setRows] = useState([]);
   const [sum, setSum] = useState(null);
+  const [lca, setLca] = useState(null);
   const [err, setErr] = useState("");
-  const load = () => Promise.all([api("/核读廊"), api("/核读廊/摘要")]).then(([r, s]) => { setRows(r); setSum(s); }).catch((e) => setErr(String(e.message || e)));
+  const load = () => Promise.all([api("/核读廊"), api("/核读廊/摘要"), api("/在线灯/LCA-10")])
+    .then(([r, s, g]) => { setRows(r); setSum(s); setLca(g); })
+    .catch((e) => setErr(String(e.message || e)));
   useEffect(() => { load(); }, []);
   return (
     <div className="panel">
@@ -15,6 +18,14 @@ export default function Verify() {
           {Object.entries(sum).map(([k, v]) => (
             <div className="stat" key={k}><span>{k}</span><b>{v}</b></div>
           ))}
+        </div>
+      )}
+      {lca && (
+        <div className="stats">
+          <div className="stat"><span>LCA 夹具</span><b>{lca.夹具}</b></div>
+          <div className="stat"><span>听法</span><b>{lca.听法}</b></div>
+          <div className="stat"><span>无证稳定亮账</span><b>{lca.无证稳定亮账}</b></div>
+          <div className="stat"><span>闸</span><b className={lca.闸 === "打回：存在未获许可的无证稳定亮" ? "bad" : ""}>{lca.闸}</b></div>
         </div>
       )}
       {err && <div className="err">{err}</div>}
